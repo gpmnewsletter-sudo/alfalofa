@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Analyzer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #4a5568;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+    }
+    form {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #4a5568;
+    }
+    input[type="text"] {
+      padding: 12px;
+      width: 400px;
+      border: 2px solid #e2e8f0;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    button {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      margin-left: 10px;
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    .results {
+      margin-top: 40px;
+    }
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .analysis-table th {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .analysis-table td {
+      padding: 15px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .analysis-table tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+    .analysis-table tr:hover {
+      background-color: #edf2f7;
+    }
+    .metric {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .value {
+      font-weight: bold;
+      color: #2d3748;
+    }
+    .value.good {
+      color: #38a169;
+    }
+    .value.warning {
+      color: #d69e2e;
+    }
+    .value.price-value {
+      font-size: 18px;
+      color: #e53e3e;
+    }
+    .value.danger {
+      color: #e53e3e;
+    }
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .status-badge.mock {
+      background: #fed7d7;
+      color: #c53030;
+    }
+    .spam-databases {
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      background: #f8f9fa;
+      padding: 8px;
+      border-radius: 4px;
+    }
+    .db-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .db-entry:last-child {
+      border-bottom: none;
+    }
+    .db-name {
+      font-weight: 600;
+      color: #4a5568;
+      flex: 1;
+    }
+    .db-status {
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      margin: 0 8px;
+    }
+    .db-status.good {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+    .db-status.warning {
+      background: #fef5e7;
+      color: #744210;
+    }
+    .db-status.danger {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+    .db-details {
+      font-size: 11px;
+      color: #718096;
+      flex: 1;
+      text-align: right;
+    }
+    .whois-data {
+      background: #f7fafc;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .note {
+      background: #e6fffa;
+      border: 1px solid #b2f5ea;
+      border-radius: 5px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .note p {
+      margin: 0;
+      color: #234e52;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Domain Analyzer</h1>
+    <form action="/analyze" method="POST">
+      <label for="domain">Enter Domain:</label>
+      <input type="text" id="domain" name="domain" placeholder="example.com" required>
+      <button type="submit">Analyze</button>
+    </form>
+
+    <% if (results) { %>
+      <div class="results">
+        <h2>Analysis Results</h2>
+        <%- results %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
